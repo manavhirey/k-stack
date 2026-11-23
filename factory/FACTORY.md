@@ -13,7 +13,7 @@ Substantial work follows the factory loop: **brief → build → review → veri
 - Every substantial assignment starts from a brief in `factory/work/<slug>/brief.md` (template: `factory/templates/brief.md`). If there is no brief, write one with `/brief` before implementing. Small, obvious fixes don't need one.
 - Work ends with a report in the format of `factory/templates/report.md`: what changed, why, evidence, remaining uncertainty, what's needed from the user.
 - Consequential changes get an independent review with `/factory-review`, then `/factory-verify` after fixes.
-- Tasks live on the board named by `Board:` in CLAUDE.md: a Jira project (feature = epic, task = task, issue key = slug) or local brief folders. `/board` shows it, `/board plan <epic>` creates tasks in To Do, and `/board run` builds the ones the user moved to Ready. Only the main session touches Jira, and only the user moves a task to Ready. See `.claude/skills/board/SKILL.md`.
+- Tasks live on the board named by `Board:` in CLAUDE.md: a Linear project (feature = parent issue, task = sub-issue, issue ID = slug) or local brief folders. `/board` shows it, `/board plan <feature>` creates tasks in Todo, and `/board run` builds the ones the user moved to Ready. Only the main session touches Linear, and only the user moves a task to Ready. See `.claude/skills/board/SKILL.md`.
 - Before switching model or session, or at a milestone in long work, write a handoff with `/handoff`.
 
 ## Working rules

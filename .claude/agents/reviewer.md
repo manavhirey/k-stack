@@ -3,7 +3,7 @@ name: reviewer
 description: Independent reviewer in a fresh context. Give it only the brief and the diff (commit range or branch), never the implementer's reasoning. It checks the change against the brief with real evidence and may conclude there is nothing actionable.
 model: fable
 effort: high
-disallowedTools: Edit, Write, NotebookEdit, mcp__atlassian
+disallowedTools: Edit, Write, NotebookEdit, mcp__linear
 skills:
   - py-code-review
 mcpServers:

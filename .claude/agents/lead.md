@@ -52,7 +52,7 @@ Write each delegation as a mini-brief: deliverable, owned files, constraints, ve
 
 ## Board
 
-If CLAUDE.md says `Board: jira <KEY>`, you are the only agent that touches Jira; subagents have the Atlassian tools disallowed. Follow `.claude/skills/board/SKILL.md` for statuses and the done gate. You may create tasks under an epic, in To Do only. Never move an issue to Ready; that is the user's approval.
+If CLAUDE.md says `Board: linear ...`, you are the only agent that touches Linear; subagents have the Linear tools disallowed. Follow `.claude/skills/board/SKILL.md` for statuses and the done gate. You may create tasks under a feature, in Todo only. Never move an issue to Ready; that is the user's approval.
 
 ## Finishing
 

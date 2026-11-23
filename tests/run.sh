@@ -67,10 +67,10 @@ for a in "$KIT"/.claude/agents/*.md; do
   head -8 "$a" | grep -q '^model: ' || fail "$(basename "$a"): no model"
   head -8 "$a" | grep -q '^effort: ' || fail "$(basename "$a"): no effort"
 done
-# Board: skill installed, CLAUDE.md template asks, subagents can't reach Jira, nobody but the user moves to Ready
+# Board: skill installed, CLAUDE.md template asks, subagents can't reach Linear, nobody but the user moves to Ready
 [[ -f "$T/fresh/.claude/skills/board/SKILL.md" ]] || fail "board skill not installed"
 grep -q '^- Board: <unset' "$T/fresh/CLAUDE.md" || fail "CLAUDE.md template has no Board placeholder"
-for a in worker implementer reviewer; do grep -q '^disallowedTools:.*mcp__atlassian' "$KIT/.claude/agents/$a.md" || fail "$a can reach Atlassian"; done
+for a in worker implementer reviewer; do grep -q '^disallowedTools:.*mcp__linear' "$KIT/.claude/agents/$a.md" || fail "$a can reach Linear"; done
 for a in scout e2e lessons-groomer; do grep -q '^tools: ' "$KIT/.claude/agents/$a.md" || fail "$a has no tool allowlist"; done
 grep -q 'Never move an issue to Ready' "$KIT/.claude/agents/lead.md" || fail "lead may move issues to Ready"
 echo "PASS: all install smoke tests"
