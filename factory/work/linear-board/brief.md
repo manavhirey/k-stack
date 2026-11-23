@@ -12,7 +12,7 @@ In a project with Linear configured, Linear is the factory's board. Each feature
 
 - **File-based board (brief folders as cards, state read from their files).** Portable, with no new permissions. Max chose Linear instead because he wants real projects, features and tasks in a real tool. It survives as the no-Linear fallback.
 - **GitHub Issues and Projects.** Not chosen.
-- **Linear via the Linear MCP.** Built first. Max switched to Linear on 2026-11-23.
+- **Jira via the Atlassian MCP.** Built first. Max switched to Linear on 2026-11-23.
 - **Linear via the Linear MCP (chosen).** Mapping:
   - Linear project in one team = repo (recorded in CLAUDE.md as `Board: linear <TEAM> / <Project>`).
   - Parent issue = feature.
