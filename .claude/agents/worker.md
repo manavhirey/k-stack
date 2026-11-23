@@ -3,6 +3,7 @@ name: worker
 description: Bounded implementation worker. Use for clear, well-specified changes with an exact deliverable and verification command, such as adding a field end to end, writing tests for a known behaviour, or a mechanical refactor in owned files.
 model: sonnet
 effort: medium
+disallowedTools: mcp__atlassian
 skills:
   - systematic-debugging
 ---

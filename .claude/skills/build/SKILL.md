@@ -14,4 +14,5 @@ Checklist:
 3. Implement, delegating only where the lead's rules allow.
 4. Run every success-evidence check on the integrated result and capture real output.
 5. Write `factory/work/$ARGUMENTS/report.md` from `factory/templates/report.md`.
-6. If consequence is high or review is required, end by telling the user to run `/factory-review $ARGUMENTS`. Don't call the work done yet.
+6. On a Jira board (slug is an issue key), move the issue as `.claude/skills/board/SKILL.md` describes: In Progress at the start, Blocked with a comment if you stop on a question, In Review with the report summary when done, and Done only through its done gate. Never move it to Ready.
+7. If consequence is high or review is required, end by telling the user to run `/factory-review $ARGUMENTS`. Don't call the work done yet.

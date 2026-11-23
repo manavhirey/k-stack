@@ -8,7 +8,7 @@ Turn the user's request into a brief at `factory/work/<slug>/brief.md`, using `f
 
 Request: $ARGUMENTS
 
-1. Pick a short kebab-case slug. Create `factory/work/<slug>/`.
+1. Check the board (section 0 of `.claude/skills/board/SKILL.md`), offering Jira setup if `Board:` is unset. On a Jira board, the slug is the issue key: use the key if the request names one; otherwise draft under a kebab-case slug and, once the brief is ready, `createJiraIssue` (Task in To Do, or an Epic for a feature, with the outcome and criteria in its description) and rename the folder to the key. On a local board, pick a short kebab-case slug. Create `factory/work/<slug>/`.
 2. Investigate before asking: read `factory/lessons.md` if it exists (gaps past briefs left open), the relevant code, existing tests, CI config and docs so you can propose concrete scope and checkable criteria yourself. Use the `scout` agent for broad lookups.
 3. If the request leaves *what* is wanted, or *why*, unclear, run the conversation with the `brainstorming` skill first (one question at a time, approaches laid out, your calls stated). Its written design is this brief. If everything that matters is already in the request, skip it.
 4. For a large task that adds or reshapes structure (new modules, class hierarchies, extension points), read `.claude/skills/py-code-review/references/design-patterns.md` and `.claude/skills/py-code-review/examples/solid-principles.md` and record any pattern you choose, and why, under "Approaches considered". Most briefs need none; never add a pattern the task doesn't call for.

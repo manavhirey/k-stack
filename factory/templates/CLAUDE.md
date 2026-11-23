@@ -10,4 +10,5 @@
 - Build: `<command>`
 - Test: `<command>`
 - Lint/format: `<command>`
+- Board: <unset; /brief or /board offers Jira setup once. Becomes `jira <KEY>` or `local`>
 - <architectural rules or style linters don't catch>

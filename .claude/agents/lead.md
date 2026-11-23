@@ -50,6 +50,10 @@ Write each delegation as a mini-brief: deliverable, owned files, constraints, ve
 - Record the actual command and the relevant output, not a summary of what you expect it to show.
 - If the brief's consequence is **high** or review is marked **required**, tell the user to run `/factory-review <slug>` (or run it if you were told to) and do not mark the work done until review findings are resolved and `/factory-verify <slug>` passes.
 
+## Board
+
+If CLAUDE.md says `Board: jira <KEY>`, you are the only agent that touches Jira; subagents have the Atlassian tools disallowed. Follow `.claude/skills/board/SKILL.md` for statuses and the done gate. You may create tasks under an epic, in To Do only. Never move an issue to Ready; that is the user's approval.
+
 ## Finishing
 
 Write `factory/work/<slug>/report.md` from `factory/templates/report.md` and end your final message with the same content. Every criterion gets a row. "Not checked" is honest; a claimed pass without evidence is not. If something is needed from the user, name the exact decision or command.

@@ -28,6 +28,7 @@ The installer copies the agents, skills, templates and docs. It never overwrites
 | Independent review | `/factory-review <slug>`, or a new session: `claude --agent reviewer "Review main...HEAD against factory/work/<slug>/brief.md"` | `review.md` |
 | Re-check after fixes | `/factory-verify <slug>` | updated `report.md` |
 | Save state | `/handoff <slug>` | `handoff.md` |
+| Task board | `/board` (show), `/board plan <EPIC>` (split a feature into tasks in To Do), `/board run` (claim Ready tasks and build them) | Jira issues moved To Do → Ready (you) → In Progress → In Review → Done |
 | Maintain instructions | `/tune-instructions` (monthly or after a model upgrade) | proposed edits |
 | Reflect on lessons | `/reflect` (on demand, or when `factory/lessons.md` passes 40 lines) | groomed lessons file + reasons |
 
@@ -80,6 +81,15 @@ The server is locked down:
 | `upload_file` set to ask | Uploading a local file needs your approval. |
 
 Requirements: Node.js LTS and Chrome stable. The first run downloads the package through `npx`. Frontmatter MCP servers only start in a trusted folder.
+
+## Task board (Jira)
+
+With `Board: jira <KEY>` in CLAUDE.md, a Jira project is the board: a feature is an epic, a task is a task under it, and the issue key is the slug (`factory/work/KS-42/`, branch `KS-42-...`). The first `/brief` or `/board` in a repo without a `Board:` line offers to set Jira up; declining writes `Board: local` and keeps using brief folders.
+
+- **Setup:** `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp`, then `/mcp` to sign in. The project's workflow needs To Do, Ready, In Progress, Blocked, In Review and Done; add the missing ones once in Jira (the MCP can read workflows but not change them).
+- **Who does what:** the lead creates tasks in To Do. Only you move a task to Ready, which is the approval to run it. `/board run` claims Ready tasks, builds each in its own worktree, posts the report and moves it to In Review, and moves it to Done only after the review and verify gate.
+- **Only the main session touches Jira.** `worker`, `implementer` and `reviewer` disallow `mcp__atlassian`; the other agents have tool allowlists without it. Run one dispatcher at a time: Jira has no atomic claim.
+- A task too big for one subagent needs its own `claude --agent lead` session, because subagents can't start subagents.
 
 ## Worked example
 
