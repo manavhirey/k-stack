@@ -3,7 +3,7 @@ name: implementer
 description: Complex implementation owner. Use for cross-cutting changes, subtle or intermittent bugs, migrations that must preserve behaviour, and work where the hard part is understanding consequences. Give it a precise deliverable, the files it owns, and a verification command.
 model: opus
 effort: high
-disallowedTools: mcp__linear
+disallowedTools: mcp__linear, mcp__linear-server
 skills:
   - ponytail
   - systematic-debugging

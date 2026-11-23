@@ -6,7 +6,7 @@ argument-hint: "[run | plan <FEATURE-ID>]"
 
 Arguments: $ARGUMENTS
 
-Only the main session uses Linear. Subagents have the Linear tools disallowed, so give them the brief, not issue IDs to look up.
+Only the main session uses Linear. Dispatch only the kit's own agents. `worker`, `implementer` and `reviewer` disallow the Linear tools, and the others have tool allowlists without them. Built-in agents such as `general-purpose`, `Plan` and `Explore` inherit every MCP tool, so on a Linear board never dispatch them. Give agents the brief, not issue IDs to look up.
 
 ## 0. Which board
 
@@ -24,10 +24,11 @@ Read the `Board:` line in CLAUDE.md.
   `run` and `plan` aren't available here. Use `/build <slug>`.
 - **No `Board:` line, or it is still the template placeholder**: ask once, "This repo has no Linear board. Set one up?"
   - **Yes:**
-    1. Run `claude mcp add --transport http linear https://mcp.linear.app/mcp`, then sign in with `/mcp`. Name the server `linear`; the permission rules depend on it.
+    1. Run `claude mcp add --transport http linear https://mcp.linear.app/mcp`, then sign in with `/mcp`. Name the server `linear`. Then check that its tools appear as `mcp__linear__*`. If Linear was added under another name, such as Linear's own `linear-server` or the claude.ai connector, stop and have the user re-add it as `linear`. The subagent blocks and permission rules match only that name.
     2. Pick the team, then pick or create the project for this repo (`list_teams`, `list_projects`).
     3. The team's workflow needs these statuses: **Todo, Ready, In Progress, Blocked, In Review, Done**. Check them with `list_issue_statuses`. If any are missing, have the user add them in Linear under Settings → Teams → Workflow. The MCP can't add them.
-    4. Write `Board: linear <TEAM> / <Project>` under "Project conventions" in CLAUDE.md.
+    4. In the team's GitHub integration settings, check that no PR automation moves issues to Done. Opening or merging a PR may move an issue to In Progress or In Review, but Done goes through the gate in section 3.
+   5. Write `Board: linear <TEAM> / <Project>` under "Project conventions" in CLAUDE.md.
   - **No:** write `Board: local` there, and don't ask again.
 
 ## 1. Mapping (Linear)
@@ -63,15 +64,15 @@ Read the `Board:` line in CLAUDE.md.
 
 1. List the project's issues in Ready that are sub-issues, highest priority first.
 2. For each one:
-   1. **Claim it.** `update_issue` its status to In Progress, then `get_issue` to confirm it took. If it didn't, skip it. Add a comment (`create_comment`) with the branch name and the start time.
-   2. **Brief.** If `factory/work/<ID>/brief.md` is missing, write it from the issue. If a section can't be filled from the issue, move the issue to Blocked with a comment asking for what's missing.
-   3. **Size it.** If the task is too big for one subagent, move it back to Ready and tell the user to run `claude --agent lead "Execute factory/work/<ID>/brief.md"`. Subagents can't start subagents.
+   1. **Size it, before claiming.** If the task is too big for one subagent, leave it in Ready. Tell the user to run `claude --agent lead "Execute factory/work/<ID>/brief.md"`, because subagents can't start subagents.
+   2. **Claim it.** `update_issue` its status to In Progress, then `get_issue` to confirm it took. If it didn't, skip it. Add a comment (`create_comment`) with the branch name and the start time.
+   3. **Brief.** If `factory/work/<ID>/brief.md` is missing, write it from the issue. If a section can't be filled from the issue, move the issue to Blocked with a comment asking for what's missing. Commit the brief before dispatching: a worktree only sees committed files.
    4. **Dispatch** it to a `worker` or `implementer` with `isolation: worktree`, on the issue's branch. Give it the brief path, the files it owns and the verify command. Run independent tasks in parallel.
    5. **Result.**
       - `Status: blocked`: post the worker's question as a comment and move the issue to Blocked.
       - Otherwise: run the brief's checks yourself on the branch, write `report.md`, post its summary as a comment, and move the issue to In Review.
 3. **In Review issues.** Run `/factory-review <ID>` when review is required. If there are fixes, have them made, then run `/factory-verify <ID>`. Move the issue to Done only through the gate below.
-4. **Blocked issues.** If a comment now answers the question, update the brief. Move the issue back to Ready only if the user said to in that comment. Otherwise leave it in Blocked.
+4. **Blocked issues.** If a comment now answers the question, update the brief and say so in a comment. Leave the issue in Blocked; the user moves it to Ready.
 5. End with the board and a list of what needs the user.
 
 ## 3. Done gate
@@ -81,4 +82,4 @@ Move an issue to Done only when all of the following hold. Otherwise leave it in
 - `factory/work/<ID>/report.md` says `Status: done` or `done with limitations`.
 - If the brief marks review as required, or its consequence as high:
   - `review.md` exists, and its verdict is not `reject`.
-  - If the verdict is `accept with fixes`, the report has a "Review findings" section from `/factory-verify`, and no finding in it is `not resolved`.
+  - `/factory-verify` has run: the report has a "Review findings" section, and no finding in it is `not resolved`.
